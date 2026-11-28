@@ -1,239 +1,131 @@
-<div align="center">
+# RetailCo Sales Performance Dashboard
 
-# E-Commerce Sales Performance Analysis
+An end-to-end Power BI project that cleans a deliberately messy retail dataset, audits its data quality, and turns it into a one-page sales performance dashboard.
 
-### 4 years of data. 7 markets. One question: what is driving business performance?
+![Dashboard](images/dashboard.png)
 
-**Excel** &nbsp;·&nbsp; **MySQL** &nbsp;·&nbsp; **Power BI**
+> **Note:** "RetailCo" is a fictional company name used for presentation. The data is a sample retail dataset.
 
-[![Power BI](https://img.shields.io/badge/Power%20BI-Interactive%20Dashboard-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
-[![Excel](https://img.shields.io/badge/Excel-Data%20Preparation-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)](https://www.microsoft.com/microsoft-365/excel)
-[![MySQL](https://img.shields.io/badge/MySQL-SQL%20Analysis-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+## 📌 Project Overview
 
-<br>
+**$1.55M in revenue came from 11,971 transactions. But only 95.2% of the raw data was usable.**
 
-**Which markets generate the most revenue? What is actually driving profit? Which products are worth prioritising—and where is the business losing money?**
+The raw file had missing prices, quantities, items and discount flags. Before any analysis, each issue had to be investigated, recovered where it was safe to do so, and excluded where it was not. The cleaned data was then used to look at **revenue trends, sales channels, categories, items, payment methods, weekdays and the effect of discounts**.
 
-This project follows the journey from data preparation and SQL analysis to a three-page Power BI dashboard, turning sales records into findings that can support better business decisions.
+This project covers **12,575 raw transaction records** (2022-01-01 to 2025-01-18) and answers these questions:
 
-</div>
+- How much revenue are we generating, and how is it trending year over year?
+- Which sales channels, categories, items and payment methods drive revenue?
+- Which days of the week perform best?
+- Do discounts change how much customers spend?
+- How trustworthy is the underlying data?
 
----
+**Total revenue: $1,552,071** | **Transactions: 11,971** | **Average transaction value: $129.65**
 
-## Project snapshot
+## 🧰 Tools & Tech Stack
 
-<table>
-  <tr>
-    <td align="center" width="20%">
-      <h2>$12.63M</h2>
-      <sub><b>Total Sales</b></sub>
-    </td>
-    <td align="center" width="20%">
-      <h2>$1.47M</h2>
-      <sub><b>Total Profit</b></sub>
-    </td>
-    <td align="center" width="20%">
-      <h2>25,026</h2>
-      <sub><b>Orders</b></sub>
-    </td>
-    <td align="center" width="20%">
-      <h2>$505</h2>
-      <sub><b>Avg. Order Value</b></sub>
-    </td>
-    <td align="center" width="20%">
-      <h2>14.3%</h2>
-      <sub><b>Avg. Discount</b></sub>
-    </td>
-  </tr>
-</table>
+- **Power BI Desktop**: interactive one-page dashboard
+- **Power Query (M)**: data cleaning and transformation
+- **DAX**: measures for revenue, growth, share and discount rate
+- **Data model**: `Sales`, `Calendar_Table` and a `DQ_Audit` table
 
-<p align="center">
-  <b>2011–2014</b> &nbsp;·&nbsp; <b>51,246 cleaned records</b> &nbsp;·&nbsp; <b>7 markets</b>
-</p>
+## 📂 Repository Structure
 
----
-
-## The dashboard
-
-The Power BI report is designed as a three-page business walkthrough. Shared **Year, Market and Category** filters allow users to explore performance across different views. The report opens with 2014 selected by default.
-
-### 01 — Executive Overview
-
-**How is the business performing overall?**
-
-Start with the headline KPIs, then explore year-over-year movement, monthly sales and profit trends, category contribution, market profitability and the top countries by sales.
-
-<p align="center">
-  <img src="dashboard/Dashboard_Images/Page_1-Executive_Overview.png" alt="Executive Overview — Power BI dashboard" width="100%">
-</p>
-
-### 02 — Sales Analysis
-
-**Where are sales coming from, and how does performance vary?**
-
-Compare category performance, examine the sales mix across markets, identify the strongest regions and follow monthly sales trends.
-
-<p align="center">
-  <img src="dashboard/Dashboard_Images/Page_2-Sales_Analysis.png" alt="Sales Analysis — Power BI dashboard" width="100%">
-</p>
-
-### 03 — Product & Customer Insights
-
-**Which products and customers contribute the most value?**
-
-Explore the most profitable products, leading customers, profit by sub-category and performance across Consumer, Corporate and Home Office segments.
-
-<p align="center">
-  <img src="dashboard/Dashboard_Images/Page_3-Product_Insights.png" alt="Product and Customer Insights — Power BI dashboard" width="100%">
-</p>
-
----
-
-## What the numbers are telling us
-
-| Business question | What the analysis found |
-|---|---|
-| **Is the business growing?** | Sales increased **90%**, from **$2.26M in 2011** to **$4.29M in 2014**. Profit increased **102%** over the same period. |
-| **Which markets lead revenue?** | **APAC ($3.58M)** leads, followed by **EU ($2.94M)** and **US ($2.30M)**. |
-| **Which category creates the most profit?** | **Technology** leads with approximately **$663K** in profit. |
-| **Where are margins under pressure?** | **Furniture** has the lowest category margin (**7.0%**) and the highest average discount (**16.8%**). This relationship deserves further investigation. |
-| **Is any sub-category losing money?** | **Tables** is the only loss-making sub-category, with an approximate **$64K net loss**. |
-| **When is demand strongest?** | **November and December** are the strongest sales months, with approximately **$1.55M** and **$1.58M** in sales across the four years. |
-| **Which customer segment contributes most?** | **Consumer** leads with approximately **$6.50M** in sales and **$748K** in profit. |
-
-### The story behind the results
-
-- **Growth is strong—but growth is not the whole story.** Sales and profit both increased substantially between 2011 and 2014.
-- **Technology is a major profit driver.** It leads category profit, while Furniture needs a closer review of discounts and margins.
-- **Tables needs attention.** Its negative contribution makes pricing, discount levels and product-level performance worth reviewing.
-- **Market performance is uneven.** EMEA generated about $805K in sales but only a 5.4% profit margin. Canada had a 26.8% margin, but a much smaller sales base of about $66K.
-- **Seasonality creates a planning opportunity.** The November–December peak can guide inventory, staffing and campaign planning.
-
----
-
-## From raw data to business insights
-
-This project follows a practical analytics workflow rather than jumping straight into visualisation.
-
-| Stage | What was done |
-|---|---|
-| **01 · Excel — Data preparation** | Reviewed data quality, investigated duplicate records and missing profit values, standardised fields and documented cleaning decisions. |
-| **02 · MySQL — Data analysis** | Loaded the cleaned dataset into a database and used SQL queries to explore sales, profit, markets, products, customers and business performance. |
-| **03 · Power BI — Visualisation** | Built an interactive three-page dashboard with measures, KPI cards, trends, category comparisons and market-level analysis. |
-| **04 · Business storytelling** | Interpreted the results, highlighted areas of opportunity and translated findings into practical recommendations. |
-
-## Data quality & preparation
-
-The raw dataset was reviewed before analysis so that the dashboard would be based on a consistent dataset.
-
-| Data quality check | Result / action |
-|---|---|
-| Exact duplicate records | **54** identified and removed |
-| Possible duplicates | **78** reviewed: 10 removed and 68 retained for analysis |
-| Missing profit values | **14** rows removed |
-| Blank customer names | Replaced with **Unknown** (20 rows) |
-| Dates, numbers and text | Standardised and validated |
-| Final cleaned dataset | **51,246 records** |
-
-The Excel workbook contains the data-cleaning audit and supporting analysis.
-
----
-
-## Business recommendations
-
-The findings point to several areas the business could investigate next:
-
-1. **Review discount strategy.** Examine how discount levels affect profitability, especially in Furniture and Tables, before changing discount policies.
-2. **Address loss-making Tables.** Review product-level margins, pricing and discounting to understand the source of the loss.
-3. **Investigate EMEA profitability.** Review operating costs, shipping and discount practices in a market with relatively low margin.
-4. **Prioritise profitable Technology products.** Consider inventory and marketing focus on strong profit contributors such as Copiers and Phones.
-5. **Plan for seasonal demand.** Prepare inventory and campaigns ahead of the November–December sales peak.
-6. **Test Canada's growth potential carefully.** Validate whether its high margin can be sustained as sales volume increases.
-
----
-
-## Tools & technologies
-
-| Tool | Role in the project |
-|---|---|
-| **Microsoft Excel** | Data preparation, quality checks, cleaning audit and exploratory analysis |
-| **MySQL** | Database setup, SQL querying and business-question analysis |
-| **Power BI Desktop** | Data modelling, DAX measures, interactive reporting and visual storytelling |
-| **Power Query** | Data transformation and preparation within the analytics workflow |
-
----
-
-## Repository structure
-
-```text
-ecommerce-sales-business-analytics/
-│
+```
 ├── dashboard/
-│   ├── Dashboard.pdf
-│   └── Dashboard_Images/
-│       ├── Page_1-Executive_Overview.png
-│       ├── Page_2-Sales_Analysis.png
-│       └── Page_3-Product_Insights.png
-│
+│   ├── RetailCo_Sales_Dashboard.pbix     # Power BI dashboard (source file)
+│   └── RetailCo_Sales_Dashboard.pdf      # PDF export
 ├── data/
-│   └── Cleaned_Dataset.csv
-│
-├── excel/
-│   └── Excel_Analysis.xlsx
-│
-├── powerbi/
-│   └── PowerBI_Dashboard.pbix
-│
-├── report/
-│   └── Final_Business_Insights_Report.pdf
-│
-├── sql/
-│   ├── import_orders.sql
-│   └── SQL_Queries.sql
-│
-├── .gitignore
+│   ├── retail_store_sales.csv            # Raw dataset
+│   └── data_dictionary.md                # Column definitions and checks
+├── docs/
+│   ├── data_cleaning.md                  # Cleaning rules and audit table
+│   └── dax_measures.md                   # DAX measures
+├── images/
+│   └── dashboard.png                     # Dashboard screenshot
 └── README.md
 ```
 
-## Explore the project
+## 🧹 Data Cleaning
 
-1. **See the dashboard:** Open the three images in `dashboard/Dashboard_Images/` or view `dashboard/Dashboard.pdf`.
-2. **Review the findings:** Read `report/Final_Business_Insights_Report.pdf`.
-3. **Explore the Excel work:** Open `excel/Excel_Analysis.xlsx` to review the cleaning audit and analysis.
-4. **Explore the SQL:** Run `sql/import_orders.sql` in MySQL to create the `sales_db` database and load the `orders` table, then run `sql/SQL_Queries.sql`.
-5. **Interact with the report:** Open `powerbi/PowerBI_Dashboard.pbix` in Power BI Desktop. If prompted, point the data source to `data/Cleaned_Dataset.csv`.
+The raw file has 12,575 rows. **11,971 (95.2%)** were kept after cleaning.
 
----
+| Issue | Raw rows | Action |
+|---|---|---|
+| Missing Total Spent | 604 | Excluded (unrecoverable, Quantity also missing) |
+| Missing Price Per Unit | 609 | Recovered as Total Spent / Quantity |
+| Missing Item | 1,213 | 609 recovered via Category + Price lookup; 604 were in excluded rows |
+| Missing Discount Flag | 4,199 | 3,988 labelled "Unknown" in clean data; 211 in excluded rows |
 
-## Dataset source & acknowledgement
+**Why the recoveries are safe:**
+- `Price Per Unit x Quantity = Total Spent` on 100% of complete rows.
+- Every Category + Price Per Unit pair maps to exactly one item, so there is no ambiguity when recovering items.
 
-The dataset used in this project was provided as part of the **Primoer internship material**. It was used for data preparation, SQL analysis, dashboard development and business insight generation as part of the internship project.
+Full details: [docs/data_cleaning.md](docs/data_cleaning.md)
 
-The analysis and visualisations in this repository are my work. Dataset ownership and any reuse or redistribution should follow the terms and guidance provided with the original internship material.
+## 🔍 Key Insights
 
----
+| Finding | Detail |
+|---|---|
+| **Revenue growth** | 2024 revenue ($524.9K) was **+6.8%** vs 2023 ($491.3K). |
+| **Channels are balanced** | Online 51% / In-store 49% of revenue. |
+| **Categories are evenly spread** | Butchers leads at $208.1K; Milk Products is lowest at $180.1K, a gap of about 15%. |
+| **Friday is the strongest day** | $232.8K, versus $213.1K on Monday (the weakest). |
+| **Top items** | Item_25_FUR ($25.3K) and Item_25_EHE ($23.1K) lead the item ranking. |
+| **Payment mix is even** | Cash 34.6%, Credit Card 32.7%, Digital Wallet 32.7% of revenue. |
+| **Discounts show no measurable effect** | Average basket is $130.49 (discounted), $129.95 (not discounted) and $128.51 (unknown). `Total Spent` always equals price x quantity, so the discount flag is not reflected in the amount. |
 
-## Project details
+## ✅ Recommendations
 
-- **Project:** E-Commerce Sales Performance Analysis
-- **Project context:** Internship project — Primoer
-- **Domain:** E-commerce / Retail
-- **Analysis period:** 2011–2014
-- **Dataset size after cleaning:** 51,246 records
-- **Markets covered:** 7
-- **Tools:** Excel, MySQL and Power BI
+1. **Review the discount strategy.** The discount flag shows no measurable lift in basket value, so test whether discounts are earning their cost.
+2. **Fix discount tracking at the source.** 33% of clean rows have an unknown flag, which limits any discount analysis.
+3. **Plan around Friday.** It is the strongest revenue day, so staffing and promotions should reflect that.
+4. **Strengthen data capture.** Missing prices, quantities and items cost 4.8% of rows. Validation at the point of sale would prevent most of it.
 
-## Author
+## 📊 Dashboard Preview
 
-**Mohit Chaudhary**  
-Aspiring Data Analyst | Excel · SQL · Power BI
+**Filters:** Category, Channel, Payment, Year
 
-[GitHub Profile](https://github.com/mohitch888)
+**KPI cards**
+1. Total Revenue
+2. Online Revenue Share %
+3. Average Transaction Value
+4. Discount Flagged %
 
----
+**Charts**
+1. Revenue: Selected vs Previous Year (monthly)
+2. Revenue by Sales Channel
+3. Top 5 Categories by Revenue
+4. Payment Method
+5. Top 5 Items by Revenue
+6. Total Revenue by Weekday
+7. Average Transaction Value by Discount Applied
+8. Data Quality: What We Fixed (audit table)
 
-<div align="center">
+## ⚠️ Limitations
 
-*The goal was not just to show what happened—but to understand what drove performance, where profit was under pressure, and what the business could do next.*
+- 2025 contains only 18 days (to 2025-01-18), so year comparisons involving 2025 are not meaningful.
+- 604 rows (4.8%) were excluded and could not be estimated.
+- 33% of clean rows have an unknown discount flag, so discount analysis is indicative only.
 
-</div>
+## 🚀 How to Explore This Project
+
+1. Clone or download the repo.
+2. Read [docs/data_cleaning.md](docs/data_cleaning.md) for the cleaning logic and [docs/dax_measures.md](docs/dax_measures.md) for the measures.
+3. Install [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (free, Windows) and open `dashboard/RetailCo_Sales_Dashboard.pbix`. If prompted, point the data source to `data/retail_store_sales.csv`.
+4. Or view the PDF export or the screenshot directly.
+
+## 📁 Dataset Source
+
+Retail Store Sales: Dirty for Data Cleaning (Kaggle)
+https://www.kaggle.com/datasets/ahmedmohamed2003/retail-store-sales-dirty-for-data-cleaning
+
+Please check the license on the Kaggle page before reuse. The project includes the raw dataset; the cleaning is documented in `docs/data_cleaning.md`.
+
+## 👤 Author
+
+**Mohit Chaudhary**
+
+Data Analytics |Power Query| Power BI
+
+*Feel free to open an issue or reach out if you have questions or suggestions!*
